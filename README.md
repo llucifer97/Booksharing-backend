@@ -12,3 +12,7 @@ Please debug why the OTEL agent isn't exporting for this app:
 * Are the exporter env vars or application.yml OTEL settings correct? Compare against a working app like actuals.
 * Did the Micrometer removal drop any config the agent depended on?
 After it emits, I'll verify with SELECT last("value") FROM "jvm.buffer.count" WHERE "application" = 'marketplacesecuritygateway' AND time > now() - 1h.
+
+//
+
+Dashboard uses OTEL jvm.buffer.count for JVM panels, but some panels (e.g. "JVM Buffer Count") may still point to legacy buffers.*. Don't remove Influx export yet. Do the legacy metrics migration to OtelMetricsPublisher first, keep Influx export until I confirm in Grafana that no panel depends on legacy measurements, then remove it.
